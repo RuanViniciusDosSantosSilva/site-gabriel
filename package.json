@@ -1,7 +1,7 @@
 {
   "name": "site-gabriel",
   "version": "1.0.0",
-  "description": "Site institucional do Gabriel \u2014 experi\u00eancia 3D do violino",
+  "description": "Portfólio do Gabriel — violinista para casamentos",
   "scripts": {
     "build": "node tools/build.mjs",
     "dev": "node tools/build.mjs --dev && npx serve site",
@@ -9,9 +9,8 @@
   },
   "dependencies": {
     "esbuild": "^0.28.2",
-    "gltfpack": "^1.3.0",
     "gsap": "^3.15.1",
-    "three": "^0.187.0"
+    "lenis": "^1.3.30"
   },
   "private": true
 }

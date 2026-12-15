@@ -1,115 +1,70 @@
-# Gabriel — apresentação cinematográfica
+# Gabriel — violinista para casamentos
 
-Site curto, em três momentos, todos no mesmo palco 3D controlado pelo scroll:
+Portfólio de página única para noivos: conhecer Gabriel, ver fotos e vídeos reais das apresentações, entender as possibilidades e o repertório e pedir um orçamento pelo WhatsApp.
 
-1. **Abertura e violino** — a fotografia original de Gabriel; a câmera se aproxima do violino; o violino da foto é substituído por um modelo 3D alinhado (camera matching) através de uma varredura de luz.
-2. **Trajetória** — o violino se desmonta; cada peça que se solta revela uma fotografia de Gabriel e um fragmento de texto, no espaço 3D.
-3. **Contato** — o violino se remonta ao lado da mensagem final, do nome e do botão de WhatsApp.
+**Estrutura:** Abertura → Portfólio (vídeo em destaque, galeria editorial, vídeos curtos) → Apresentações e repertório → Contato.
+O WhatsApp é o caminho principal: botão na abertura, no cabeçalho, no bloco de personalização das músicas, no contato e fixo no rodapé da tela no celular.
 
-Three.js + GSAP/ScrollTrigger, modelo GLB com 23 peças independentes, materiais PBR.
-Tudo é função da posição do scroll: indo ou voltando, cada quadro é sempre o mesmo (sem animações "soltas" que dessincronizam).
+## Editar o conteúdo (sem programar)
 
-## Abrir / publicar
+Tudo fica em **`site/conteudo/conteudo.json`**. Basta editar e publicar; não precisa recompilar. O passo a passo está em `site/conteudo/LEIA-ME.txt`. Resumo:
+
+| O quê | Onde no JSON | Observações |
+|---|---|---|
+| Nome, função, frase de abertura | `abertura` | `abertura.foto` troca a foto principal |
+| WhatsApp | `whatsapp.numero`, `whatsapp.mensagem` | só dígitos com DDI+DDD (espaços e traços são ignorados) |
+| Instagram e outras redes | `redes[]` | rede sem `url` não aparece |
+| Fotos das apresentações | `portfolio.fotos[]` | arquivos em `site/conteudo/fotos/`; layout editorial se repete a cada 7; `miniatura` (versão leve da grade) e `foco` (ponto do recorte) são opcionais |
+| Foto da seção de repertório | `apresentacoes.foto` | some no celular |
+| Retrato do contato | `contato.foto` | vazio = `assets/images/gabriel-retrato-*.jpg` |
+| Vídeo em destaque e vídeos curtos | `portfolio.videoDestaque`, `portfolio.videos[]` | YouTube/Shorts, Vimeo ou `.mp4` próprio em `site/conteudo/videos/` |
+| Cerimônias e eventos, formatos, repertório, personalização | `apresentacoes` | listas vazias somem |
+| Textos de contato e rodapé | `contato` | |
+| Frases da faixa em movimento | `faixa` | lista vazia remove a faixa |
+
+Enquanto uma foto ou um vídeo não tiver arquivo/link, aparece uma moldura provisória (numerada, com o `id`), sem botão.
+Textos-modelo (com "inserir", "Título do…", "Música — artista" etc.) aparecem com sublinhado pontilhado até serem trocados. `?final` no fim do endereço esconde esse sublinhado para avaliar o visual.
+
+**WhatsApp sem número:** o botão ainda funciona (abre o WhatsApp com a mensagem pronta e a pessoa escolhe o contato), e o console do navegador avisa que falta o número. Preencha antes de divulgar o site.
+
+## Desempenho
+
+- Sem 3D: JavaScript de ~170 KB (≈62 KB comprimido): GSAP (+ ScrollTrigger e SplitText), Lenis e o código do site.
+- Foto de abertura em WebP/JPEG responsivo (800/1200/1628 px) com pré-carregamento.
+- Fotos com `loading="lazy"`; vídeos carregam só a capa — o player do YouTube/Vimeo/MP4 entra no clique (`youtube-nocookie`).
+- Animações (em `src/motion.js`), todas desligadas com "reduzir movimento":
+  - abertura: a foto abre como cortina, o nome entra letra por letra, a frase palavra por palavra; luzes desfocadas (`src/lights.js`) flutuam sobre a foto e reagem ao mouse; foto e texto acompanham o mouse e o scroll;
+  - rolagem suave (Lenis), barra de progresso dourada, cabeçalho que se esconde ao descer e volta ao subir;
+  - títulos sobem palavra por palavra; etiquetas "se fecham" (espaçamento das letras);
+  - vídeo em destaque abre como uma tela de cinema conforme o scroll; fotos entram por cortinas em direções alternadas e se movem em camadas (velocidades diferentes); vídeos curtos entram em leque;
+  - faixa de frases em movimento (`conteudo.json → faixa`) que acelera e inclina com a velocidade do scroll;
+  - repertório: itens em sequência e linhas que se desenham; bloco de personalização revelado por cortina;
+  - botões do WhatsApp magnéticos, anel pulsante no botão principal do contato e cursor que vira "Ampliar"/"Assistir" sobre fotos e vídeos (só com mouse).
+
+## Desenvolvimento
 
 ```bash
-cd site
-python3 -m http.server 8000      # ou: npx serve .
+npm install
+npm run build        # gera site/js/app.js a partir de src/
+npm run serve        # abre a pasta site/ em um servidor local
 ```
 
-Precisa de HTTP (WebGL não carrega texturas via `file://`). Para publicar, envie a pasta `site/` para qualquer hospedagem estática.
-
-## Editar conteúdo — sem programar
-
-Tudo está em **`site/conteudo/momentos.json`** (não precisa recompilar):
-
-```json
-{
-  "abertura": { "nome": "Gabriel", "subtitulo": "Violinista · Professor de violino", "frase": "…" },
-  "momentos": [
-    { "id": "momento-01", "peca": "cordas", "foto": "conteudo/fotos/momento-01.jpg", "alt": "…", "titulo": "…", "texto": "…" },
-    …
-  ],
-  "encerramento": {
-    "mensagem": "…",
-    "nome": "Gabriel",
-    "whatsapp": { "numero": "5515999999999", "textoBotao": "Conversar no WhatsApp", "mensagemInicial": "Olá, Gabriel! Vim pelo seu site." },
-    "instagram": { "usuario": "perfil", "mostrar": true }
-  }
-}
 ```
-
-- **Fotos**: coloque os arquivos em `site/conteudo/fotos/` e aponte em `"foto"`. Vazio = moldura provisória (claramente identificada, com o id do momento). Tamanhos sugeridos em `conteudo/fotos/LEIA-ME.txt`.
-- **Ordem e quantidade**: a ordem da lista é a ordem da narrativa. Remova, reordene ou adicione momentos à vontade; a duração do scroll se ajusta sozinha.
-- **`peca`** escolhe a coreografia: `cordas`, `cavalete`, `braco`, `tampo`, `fundo`. Peças de coreografias não usadas ficam montadas no violino. O tampo só se abre com as cordas e o cavalete fora do caminho; se eles não vierem antes, saem junto com o tampo.
-- **`id`** é a identificação interna (aparece na moldura provisória e no atributo `data-moment-id` do texto).
-- **WhatsApp**: preencha `numero` com DDI + DDD + número, só dígitos. Enquanto estiver vazio, os botões levam ao encerramento e mostram um aviso ao passar o mouse.
-- **Instagram**: `usuario` sem @; `"mostrar": false` esconde o link.
-- Textos com “inserir” aparecem com sublinhado pontilhado (marca de provisório); o sublinhado some quando o texto definitivo é colocado. `?final` na URL esconde todos para avaliar o visual.
-
-## Como a narrativa funciona
-
-`src/config/story.js` define uma coreografia ("preset") por peça. Todas as revelações seguem as mesmas fases dentro de cada momento, o que garante a sincronização peça → foto → texto:
-
-| fase | o que acontece |
-|---|---|
-| 0.00–0.42 | a câmera (pose do violino) vai para a composição do momento |
-| 0.06–0.54 | as peças se desprendem e vão para os seus alvos |
-| 0.32–0.70 | a fotografia é revelada no rastro da peça |
-| 0.50–0.72 | o texto entra (linhas sobem de uma máscara) |
-| 0.80–1.00 | a foto recua em profundidade e desbota, o texto sai, as peças seguem para o repouso |
-
-Cada revelação tem uma máscara própria, todas com o mesmo filete dourado na borda:
-
-| peça | composição | máscara da foto |
-|---|---|---|
-| cordas | as cordas atravessam a foto como as cordas de uma harpa | **cortina**: faixas verticais que se abrem do centro |
-| cavalete | o cavalete gira para a câmera e encosta na borda da foto | **diagonal** no sentido do movimento |
-| braço | braço, espelho e cravelhas (girando) sobem e emolduram a foto | **vertical**, de baixo para cima |
-| tampo | o tampo se abre como uma tampa | **silhueta**: a foto aparece *dentro* do corpo do violino |
-| fundo | o fundo recua mostrando o bordo flamado; as faixas flutuam | **íris** circular |
-
-As fotografias são planos no espaço 3D (as peças passam na frente delas, com profundidade real); os textos são HTML ancorados à posição projetada de cada foto. No celular cada momento tem composição própria (violino cortado na lateral, foto no centro, texto na base).
-
-Os alvos das peças são definidos **em espaço de tela** (`to: { d: [x, y, profundidade], m: [...] }` para desktop e mobile) e convertidos automaticamente para o espaço do violino — por isso as composições ficam estáveis mesmo com o violino girando entre um momento e outro.
-
-## Estrutura
-
-```
-site/
-  index.html                 ← palco único (abertura, momentos, encerramento)
-  conteudo/momentos.json     ← CONTEÚDO EDITÁVEL
-  conteudo/fotos/            ← fotografias
-  css/main.css
-  js/app.js                  ← bundle gerado (npm run build)
-  assets/models/violin.glb   ← violino 3D (+ violin.glb.json, a mesma coisa em base64 para hospedagens que não servem .glb)
-  assets/images/             ← foto de abertura + extensão desfocada
+site/                     ← o que vai para o ar (Vercel: outputDirectory = site, ver vercel.json)
+  index.html              ← estrutura da página
+  css/main.css            ← identidade visual (tokens no topo: cores, fontes)
+  js/app.js               ← gerado
+  conteudo/conteudo.json  ← CONTEÚDO
+  conteudo/fotos/, conteudo/videos/
+  assets/images/          ← foto de abertura (versões responsivas)
 src/
-  config/site.js             ← abertura: enquadramentos da foto, pose herói, tempos, qualidade
-  config/story.js            ← narrativa: fases, presets por peça, pose final
-  config/match.json          ← camera matching (pose do violino em relação à foto)
-  experience/Experience.js   ← orquestra scroll → estado → quadro
-  experience/Story.js        ← revelações (fotos 3D com máscaras, textos, peças, poses)
-  experience/ViolinRig.js    ← modelo, revelação por varredura de luz, estado das peças
-  experience/PhotoStage.js   ← foto de abertura como plano 3D
-  experience/projection.js   ← zoom ótico com deslocamento de lente (mantém foto e 3D alinhados)
-  experience/Lighting.js     ← ambiente de estúdio + luzes
-  experience/calibrate.js    ← ferramenta ?calibrar
-  ui/content.js              ← liga o JSON à página (textos, WhatsApp, Instagram, âncoras)
-  violin/                    ← gerador do violino (geometria, texturas) e fallback
-tools/                       ← build, exportação do GLB, ajuste da pose
-referencia/                  ← foto original enviada (407×555), fora do site
+  main.js                 ← entrada
+  content.js              ← carrega o JSON, textos, WhatsApp, redes
+  portfolio.js            ← vídeo em destaque, galeria, vídeos curtos, ampliação de fotos
+  shows.js                ← apresentações e repertório
+  motion.js               ← animações, rolagem suave, cabeçalho, botão fixo, cursor
+  lights.js               ← luzes desfocadas da abertura (canvas)
+arquivo/experiencia-3d/   ← experiência 3D anterior (fora do build; ver LEIA-ME de lá)
 ```
 
-Recompilar depois de mexer em `src/`: `npm install && npm run build`.
-
-## Ainda a providenciar
-
-- **Fotografias de Gabriel** para os cinco momentos (as molduras atuais são provisórias).
-- **Número do WhatsApp** e, se quiser, o **Instagram** (no JSON).
-- **Foto de abertura em alta resolução**: a enviada tem 407×555 px e foi ampliada 4× (super-resolução EDSR) para aguentar o zoom. Troque `assets/images/gabriel-hero.jpg` pelo original da câmera; se o recorte mudar, recalibre com `?calibrar` ou `tools/fit_pose.py`.
-- **Modelo 3D profissional (opcional)**: o violino atual é gerado por código, com geometria real e texturas procedurais. Um modelo feito à mão ou por fotogrametria do instrumento real pode substituí-lo mantendo os nomes de nós (`tampo`, `fundo`, `faixas`, `barra_harmonica`, `alma`, `braco_voluta`, `espelho`, `pestana`, `cravelha_mi|la|re|sol`, `cavalete`, `estandarte`, `microafinador`, `cordao`, `rastilho`, `botao`, `queixeira`, `corda_sol|re|la|mi`) e os marcos `lm_*`. A silhueta da foto do tampo usa o contorno do modelo atual.
-
-## Ferramentas
-
-- `?calibrar` — congela no fim da aproximação, violino semitransparente sobre a foto; setas/W/S/Q/E/A/D/Z/X ajustam, P imprime o JSON para `src/config/match.json`.
-- `tools/export_glb.py`, `tools/fit_pose.py` — regerar o GLB e recalcular a pose (instruções nos próprios arquivos).
+Fotos atuais: abertura = cerimônia ao ar livre; portfólio = 7 fotos de cerimônias (igreja e jardim) e palco; repertório e contato = retratos do ensaio. Versões otimizadas (1800 px e 900 px) geradas a partir dos originais enviados.

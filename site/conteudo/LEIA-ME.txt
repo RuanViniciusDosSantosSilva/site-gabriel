@@ -1,0 +1,30 @@
+COMO EDITAR O SITE
+==================
+Tudo está em conteudo.json (nesta pasta). Edite, salve e publique — não precisa recompilar.
+
+FOTOS  → coloque em conteudo/fotos/ e aponte em portfolio.fotos[].src, ex.: "conteudo/fotos/cerimonia-01.jpg"
+         - qualquer proporção funciona (a foto é recortada para a moldura);
+         - JPG ou WebP, lado maior entre 1600 e 2200 px, até ~400 KB cada;
+         - preencha "alt" (descrição da foto) e, se quiser, "legenda" (ex.: local ou momento);
+         - opcional: "miniatura" = versão menor (~900 px) usada na grade (a "src" abre na ampliação);
+         - opcional: "foco" = ponto que deve ficar visível no recorte, ex.: "50% 30%" (horizontal vertical).
+         - quer mais fotos? acrescente itens na lista; o layout editorial se repete a cada 7.
+
+VÍDEOS → portfolio.videoDestaque e portfolio.videos[]
+         - YouTube (inclusive Shorts): cole o link em "url" e use "tipo": "youtube" (a capa é automática);
+         - Vimeo: link em "url", "tipo": "vimeo" e uma imagem em "capa";
+         - arquivo próprio: coloque em conteudo/videos/, "tipo": "mp4", "url": "conteudo/videos/arquivo.mp4"
+           e uma imagem em "capa" (MP4 H.264, até ~15 MB; para vídeos maiores prefira YouTube);
+         - "formato": "vertical" (9:16, Reels/Shorts) ou "horizontal" (16:9).
+
+WHATSAPP → whatsapp.numero com DDI + DDD + número (ex.: "5515999998888"; pode ter espaços e traços).
+           whatsapp.mensagem é o texto que já vem escrito quando o noivo abre a conversa.
+
+REDES   → lista "redes": preencha "url". Redes sem link não aparecem. Pode adicionar outras.
+
+TEXTOS  → abertura, portfolio, apresentacoes, contato. Textos com "inserir" aparecem com um
+          sublinhado pontilhado até serem trocados. Listas vazias (eventos, formatos, repertório) somem.
+
+FAIXA   → "faixa": frases que passam em movimento entre o portfólio e o repertório. Lista vazia remove a faixa.
+
+OUTRAS FOTOS → abertura.foto (foto principal), apresentacoes.foto (coluna do repertório) e contato.foto (retrato do contato; vazio = assets/images/gabriel-retrato).

@@ -1,0 +1,210 @@
+{
+  "_leia-me": "Todo o conteúdo do site. Edite e publique — não precisa recompilar. Campos vazios (\"\") não aparecem no site; fotos e vídeos vazios aparecem como molduras provisórias. Fotos em conteudo/fotos/, vídeos próprios em conteudo/videos/. Instruções completas no README.",
+  "site": {
+    "titulo": "Gabriel — Violinista para casamentos",
+    "descricao": "Violino ao vivo para casamentos. Solicite um orçamento pelo WhatsApp."
+  },
+  "abertura": {
+    "nome": "Gabriel",
+    "funcao": "Violinista para casamentos",
+    "frase": "A trilha sonora do seu sim, tocada ao vivo.",
+    "foto": "assets/images/gabriel-hero.jpg",
+    "fotoAlt": "Gabriel tocando violino no corredor de uma cerimônia de casamento ao ar livre"
+  },
+  "whatsapp": {
+    "numero": "",
+    "mensagem": "Olá, Gabriel! Vi o seu site e gostaria de um orçamento para o meu casamento.",
+    "textoBotao": "Solicitar orçamento"
+  },
+  "redes": [
+    {
+      "rede": "Instagram",
+      "url": ""
+    },
+    {
+      "rede": "YouTube",
+      "url": ""
+    },
+    {
+      "rede": "Spotify",
+      "url": ""
+    },
+    {
+      "rede": "TikTok",
+      "url": ""
+    }
+  ],
+  "portfolio": {
+    "titulo": "Em cena",
+    "intro": "Texto curto de apresentação do portfólio — inserir.",
+    "videoDestaque": {
+      "id": "video-destaque",
+      "titulo": "Título do vídeo em destaque",
+      "tipo": "youtube",
+      "url": "",
+      "capa": "",
+      "formato": "horizontal"
+    },
+    "fotos": [
+      {
+        "id": "foto-01",
+        "src": "conteudo/fotos/cerimonia-arco-flores.jpg",
+        "miniatura": "conteudo/fotos/cerimonia-arco-flores-900.jpg",
+        "foco": "50% 40%",
+        "alt": "Gabriel tocando violino diante de um arco de flores brancas e rosas, em cerimônia ao ar livre",
+        "legenda": ""
+      },
+      {
+        "id": "foto-02",
+        "src": "conteudo/fotos/cerimonia-igreja-janela.jpg",
+        "miniatura": "conteudo/fotos/cerimonia-igreja-janela-900.jpg",
+        "foco": "50% 64%",
+        "alt": "Gabriel, de costas, tocando violino na igreja durante a cerimônia, com os noivos ao fundo",
+        "legenda": ""
+      },
+      {
+        "id": "foto-03",
+        "src": "conteudo/fotos/igreja-cruz.jpg",
+        "miniatura": "conteudo/fotos/igreja-cruz-900.jpg",
+        "foco": "52% 62%",
+        "alt": "Gabriel tocando violino de perfil diante do altar de uma igreja",
+        "legenda": ""
+      },
+      {
+        "id": "foto-04",
+        "src": "conteudo/fotos/igreja-perfil.jpg",
+        "miniatura": "conteudo/fotos/igreja-perfil-900.jpg",
+        "foco": "70% 62%",
+        "alt": "Gabriel tocando violino de perfil em uma igreja, de terno preto",
+        "legenda": ""
+      },
+      {
+        "id": "foto-05",
+        "src": "conteudo/fotos/palco.jpg",
+        "miniatura": "conteudo/fotos/palco-900.jpg",
+        "foco": "50% 42%",
+        "alt": "Gabriel sorrindo enquanto toca violino em um palco iluminado",
+        "legenda": ""
+      },
+      {
+        "id": "foto-06",
+        "src": "conteudo/fotos/cerimonia-arco-jardim.jpg",
+        "miniatura": "conteudo/fotos/cerimonia-arco-jardim-900.jpg",
+        "foco": "52% 50%",
+        "alt": "Gabriel tocando violino em um altar de flores montado no jardim",
+        "legenda": ""
+      },
+      {
+        "id": "foto-07",
+        "src": "conteudo/fotos/igreja-terno-preto.jpg",
+        "miniatura": "conteudo/fotos/igreja-terno-preto-900.jpg",
+        "foco": "55% 58%",
+        "alt": "Gabriel tocando violino de olhos fechados em uma igreja",
+        "legenda": ""
+      }
+    ],
+    "videosTitulo": "Ouça e veja",
+    "videos": [
+      {
+        "id": "video-01",
+        "titulo": "Título do vídeo 1",
+        "tipo": "youtube",
+        "url": "",
+        "capa": "",
+        "formato": "vertical"
+      },
+      {
+        "id": "video-02",
+        "titulo": "Título do vídeo 2",
+        "tipo": "youtube",
+        "url": "",
+        "capa": "",
+        "formato": "vertical"
+      },
+      {
+        "id": "video-03",
+        "titulo": "Título do vídeo 3",
+        "tipo": "youtube",
+        "url": "",
+        "capa": "",
+        "formato": "vertical"
+      }
+    ]
+  },
+  "faixa": [
+    "Violino ao vivo",
+    "Casamentos",
+    "A trilha sonora do seu sim"
+  ],
+  "apresentacoes": {
+    "titulo": "Apresentações e repertório",
+    "intro": "Texto curto sobre as apresentações — inserir.",
+    "eventosTitulo": "Cerimônias e eventos",
+    "eventos": [
+      "Tipo de cerimônia ou evento",
+      "Tipo de cerimônia ou evento",
+      "Tipo de cerimônia ou evento",
+      "Tipo de cerimônia ou evento"
+    ],
+    "formatosTitulo": "Possibilidades de apresentação",
+    "formatos": [
+      {
+        "titulo": "Formato de apresentação 1",
+        "texto": "Descrição — inserir."
+      },
+      {
+        "titulo": "Formato de apresentação 2",
+        "texto": "Descrição — inserir."
+      },
+      {
+        "titulo": "Formato de apresentação 3",
+        "texto": "Descrição — inserir."
+      }
+    ],
+    "repertorioTitulo": "Repertório",
+    "repertorio": [
+      {
+        "categoria": "Categoria do repertório",
+        "musicas": [
+          "Música — artista",
+          "Música — artista",
+          "Música — artista",
+          "Música — artista"
+        ]
+      },
+      {
+        "categoria": "Categoria do repertório",
+        "musicas": [
+          "Música — artista",
+          "Música — artista",
+          "Música — artista",
+          "Música — artista"
+        ]
+      },
+      {
+        "categoria": "Categoria do repertório",
+        "musicas": [
+          "Música — artista",
+          "Música — artista",
+          "Música — artista",
+          "Música — artista"
+        ]
+      }
+    ],
+    "personalizacao": {
+      "titulo": "Personalização das músicas",
+      "texto": "Como funciona a escolha e a personalização das músicas pelos noivos — inserir.",
+      "textoBotao": "Sugerir uma música",
+      "mensagem": "Olá, Gabriel! Gostaria de conversar sobre as músicas do meu casamento."
+    },
+    "foto": "conteudo/fotos/close-violino-900.jpg",
+    "fotoGrande": "conteudo/fotos/close-violino.jpg",
+    "fotoAlt": "Gabriel tocando violino em close"
+  },
+  "contato": {
+    "titulo": "Vamos conversar sobre o seu casamento",
+    "texto": "Texto curto de contato — inserir.",
+    "rodape": "Gabriel · Violinista para casamentos",
+    "foto": ""
+  }
+}
