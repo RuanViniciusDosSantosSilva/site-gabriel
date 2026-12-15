@@ -1,0 +1,63 @@
+{
+  "_leia-me": "Conteúdo do site. Edite os textos e caminhos de fotos aqui; não é preciso recompilar. 'peca' escolhe a coreografia (cordas, cavalete, braco, tampo, fundo). A ordem da lista é a ordem da narrativa; pode remover, repetir a ordem diferente ou adicionar momentos. 'foto' vazio = moldura provisória. Fotos em conteudo/fotos/.",
+  "abertura": {
+    "nome": "Gabriel",
+    "subtitulo": "Violinista · Professor de violino",
+    "frase": "Frase de apresentação — inserir texto"
+  },
+  "momentos": [
+    {
+      "id": "momento-01",
+      "peca": "cordas",
+      "foto": "",
+      "alt": "",
+      "titulo": "Título do primeiro momento",
+      "texto": "Descrição curta — inserir texto."
+    },
+    {
+      "id": "momento-02",
+      "peca": "cavalete",
+      "foto": "",
+      "alt": "",
+      "titulo": "Título do segundo momento",
+      "texto": "Descrição curta — inserir texto."
+    },
+    {
+      "id": "momento-03",
+      "peca": "braco",
+      "foto": "",
+      "alt": "",
+      "titulo": "Título do terceiro momento",
+      "texto": "Descrição curta — inserir texto."
+    },
+    {
+      "id": "momento-04",
+      "peca": "tampo",
+      "foto": "",
+      "alt": "",
+      "titulo": "Título do quarto momento",
+      "texto": "Descrição curta — inserir texto."
+    },
+    {
+      "id": "momento-05",
+      "peca": "fundo",
+      "foto": "",
+      "alt": "",
+      "titulo": "Título do quinto momento",
+      "texto": "Descrição curta — inserir texto."
+    }
+  ],
+  "encerramento": {
+    "mensagem": "Mensagem final — inserir texto",
+    "nome": "Gabriel",
+    "whatsapp": {
+      "numero": "",
+      "textoBotao": "Conversar no WhatsApp",
+      "mensagemInicial": "Olá, Gabriel! Vim pelo seu site."
+    },
+    "instagram": {
+      "usuario": "",
+      "mostrar": true
+    }
+  }
+}

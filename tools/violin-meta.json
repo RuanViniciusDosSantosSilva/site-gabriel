@@ -1,0 +1,181 @@
+{
+ "landmarks": {
+  "scrollTop": [
+   0,
+   4.105690593396365,
+   0.11343136666430276
+  ],
+  "nut": [
+   0,
+   3.079944435158266,
+   0.3444606863919613
+  ],
+  "fbEnd": [
+   0,
+   0.4014495530563442,
+   0.6889370944434674
+  ],
+  "bodyTop": [
+   0,
+   1.78,
+   0.33999999999999997
+  ],
+  "upperL": [
+   -0.845,
+   1.17,
+   0.183
+  ],
+  "upperR": [
+   0.845,
+   1.17,
+   0.183
+  ],
+  "lowerL": [
+   -1.036,
+   -0.95,
+   0.183
+  ],
+  "lowerR": [
+   1.036,
+   -0.95,
+   0.183
+  ],
+  "bridge": [
+   0,
+   -0.17,
+   0.8147687178287562
+  ],
+  "tailTop": [
+   0,
+   -0.62,
+   0.6524620620265855
+  ],
+  "bodyBottom": [
+   0,
+   -1.8,
+   0.33999999999999997
+  ],
+  "center": [
+   0,
+   0,
+   0.1525
+  ]
+ },
+ "parts": [
+  {
+   "name": "tampo",
+   "label": "Tampo",
+   "tris": 53328
+  },
+  {
+   "name": "fundo",
+   "label": "Fundo",
+   "tris": 52440
+  },
+  {
+   "name": "faixas",
+   "label": "Faixas",
+   "tris": 8616
+  },
+  {
+   "name": "barra_harmonica",
+   "label": "Barra harm\u00f4nica",
+   "tris": 648
+  },
+  {
+   "name": "alma",
+   "label": "Alma",
+   "tris": 80
+  },
+  {
+   "name": "braco_voluta",
+   "label": "Bra\u00e7o e voluta",
+   "tris": 20316
+  },
+  {
+   "name": "espelho",
+   "label": "Espelho",
+   "tris": 1722
+  },
+  {
+   "name": "pestana",
+   "label": "Pestana",
+   "tris": 72
+  },
+  {
+   "name": "cravelha_sol",
+   "label": "Cravelha SOL",
+   "tris": 1400
+  },
+  {
+   "name": "cravelha_re",
+   "label": "Cravelha RE",
+   "tris": 1400
+  },
+  {
+   "name": "cravelha_la",
+   "label": "Cravelha LA",
+   "tris": 1400
+  },
+  {
+   "name": "cravelha_mi",
+   "label": "Cravelha MI",
+   "tris": 1400
+  },
+  {
+   "name": "cavalete",
+   "label": "Cavalete",
+   "tris": 1736
+  },
+  {
+   "name": "estandarte",
+   "label": "Estandarte",
+   "tris": 1372
+  },
+  {
+   "name": "microafinador",
+   "label": "Microafinador",
+   "tris": 168
+  },
+  {
+   "name": "cordao",
+   "label": "Cord\u00e3o",
+   "tris": 1280
+  },
+  {
+   "name": "rastilho",
+   "label": "Rastilho",
+   "tris": 332
+  },
+  {
+   "name": "botao",
+   "label": "Bot\u00e3o",
+   "tris": 728
+  },
+  {
+   "name": "queixeira",
+   "label": "Queixeira",
+   "tris": 2128
+  },
+  {
+   "name": "corda_sol",
+   "label": "Corda SOL",
+   "tris": 192
+  },
+  {
+   "name": "corda_re",
+   "label": "Corda RE",
+   "tris": 192
+  },
+  {
+   "name": "corda_la",
+   "label": "Corda LA",
+   "tris": 192
+  },
+  {
+   "name": "corda_mi",
+   "label": "Corda MI",
+   "tris": 192
+  }
+ ]
+}
