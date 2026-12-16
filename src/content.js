@@ -18,22 +18,31 @@ export async function loadContent() {
 export const get = (o, path) => path.split('.').reduce((a, k) => (a == null ? a : a[k]), o);
 export const filled = (v) => typeof v === 'string' && v.trim() !== '';
 
-/* textos-modelo (aparecem com sublinhado pontilhado até serem substituídos) */
-const PH = /inserir|^título d|^formato de apresentação|^tipo de cerimônia|^categoria do repertório|^música — artista$/i;
+/* textos-modelo: "inserir" no texto ou "_provisorio": true no item (sublinhado pontilhado até serem trocados) */
+const PH = /inserir/i;
 export const isPlaceholder = (s) => PH.test(String(s || ''));
-
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-export const phClass = (s) => (isPlaceholder(s) ? ' ph' : '');
+export const ph = (s, item) => (isPlaceholder(s) || (item && item._provisorio) ? ' ph' : '');
+
+export const waNumber = (c) => String(get(c, 'contatos.whatsapp') || '').replace(/\D/g, '');
 
 /* link do WhatsApp com mensagem pronta */
 export function waLink(c, message) {
-  const num = String(get(c, 'whatsapp.numero') || '').replace(/\D/g, '');
-  const msg = message || get(c, 'whatsapp.mensagem') || '';
+  const num = waNumber(c);
+  const msg = message || get(c, 'contatos.mensagem') || '';
   const q = msg ? `?text=${encodeURIComponent(msg)}` : '';
   // sem número ainda: abre o WhatsApp com a mensagem e a pessoa escolhe o contato (o botão nunca fica sem função)
   return num ? `https://wa.me/${num}${q}` : `https://wa.me/${q}`;
 }
 
+export function mailLink(c, subject, body) {
+  const e = String(get(c, 'contatos.email') || '').trim();
+  if (!e) return '';
+  const q = [subject && `subject=${encodeURIComponent(subject)}`, body && `body=${encodeURIComponent(body)}`].filter(Boolean).join('&');
+  return `mailto:${e}${q ? '?' + q : ''}`;
+}
+
+/* textos fixos da tela inicial (data-c="caminho.no.json") */
 export function bindContent(c) {
   document.querySelectorAll('[data-c]').forEach((el) => {
     const v = get(c, el.dataset.c);
@@ -45,35 +54,17 @@ export function bindContent(c) {
   const desc = document.querySelector('meta[name="description"]');
   if (desc && filled(get(c, 'site.descricao'))) desc.content = c.site.descricao;
 
-  const hero = c.abertura || {};
+  const ab = c.abertura || {};
   const img = document.querySelector('[data-hero-img]');
-  if (img && filled(hero.fotoAlt)) img.alt = hero.fotoAlt;
-  if (img && filled(hero.foto) && !hero.foto.includes('gabriel-hero')) {
+  if (img && filled(ab.fotoAlt)) img.alt = ab.fotoAlt;
+  if (img && filled(ab.foto) && !ab.foto.includes('gabriel-hero')) {
     // foto de abertura trocada no JSON: usa o arquivo informado
     img.closest('picture').querySelectorAll('source').forEach((s) => s.remove());
     img.removeAttribute('srcset');
-    img.src = hero.foto;
+    img.src = ab.foto;
   }
-  const cf = get(c, 'contato.foto');
-  const ci = document.querySelector('[data-contact-img]');
-  if (ci && filled(cf)) {
-    ci.removeAttribute('srcset');
-    ci.src = cf;
-  }
-
-  const href = waLink(c);
-  if (!String(get(c, 'whatsapp.numero') || '').replace(/\D/g, '')) {
-    console.warn('[site] Número do WhatsApp ainda não configurado em conteudo/conteudo.json → whatsapp.numero');
-  }
-  document.querySelectorAll('[data-wa]').forEach((a) => {
-    a.href = href;
-    a.target = '_blank';
-    a.rel = 'noopener';
-  });
-
-  const redes = (c.redes || []).filter((r) => filled(r.url) && filled(r.rede));
-  document.querySelectorAll('[data-socials]').forEach((ul) => {
-    ul.innerHTML = redes.map((r) => `<li><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.rede)}</a></li>`).join('');
-  });
+  if (ab.fotoHorizontal) document.querySelector('.cover')?.classList.add('cover--wide');
+  const logo = document.querySelector('[data-logo]');
+  if (logo && filled(ab.logo)) logo.innerHTML = `<img src="${esc(ab.logo)}" alt="${esc(ab.nome || '')}" />`;
   document.querySelectorAll('[data-year]').forEach((el) => (el.textContent = new Date().getFullYear()));
 }

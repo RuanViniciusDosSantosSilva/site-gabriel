@@ -1,30 +1,58 @@
 COMO EDITAR O SITE
 ==================
 Tudo está em conteudo.json (nesta pasta). Edite, salve e publique — não precisa recompilar.
+Campos vazios ("") não aparecem. Textos com "inserir" ou itens com "_provisorio": true aparecem com
+sublinhado pontilhado — troque o texto e apague a linha "_provisorio" quando for o definitivo.
+Para ver o site sem os textos provisórios, abra o endereço com ?final no fim.
 
-FOTOS  → coloque em conteudo/fotos/ e aponte em portfolio.fotos[].src, ex.: "conteudo/fotos/cerimonia-01.jpg"
-         - qualquer proporção funciona (a foto é recortada para a moldura);
-         - JPG ou WebP, lado maior entre 1600 e 2200 px, até ~400 KB cada;
-         - preencha "alt" (descrição da foto) e, se quiser, "legenda" (ex.: local ou momento);
-         - opcional: "miniatura" = versão menor (~900 px) usada na grade (a "src" abre na ampliação);
-         - opcional: "foco" = ponto que deve ficar visível no recorte, ex.: "50% 30%" (horizontal vertical).
-         - quer mais fotos? acrescente itens na lista; o layout editorial se repete a cada 7.
+INÍCIO
+  abertura.nome / abertura.texto / abertura.foto
+  abertura.logo → caminho de um PNG/SVG do logo (vazio = nome escrito em destaque)
+  abertura.fotoHorizontal → true quando a foto de abertura for horizontal (fica ampliada no celular, como no modelo)
+  contatos → whatsapp (DDI+DDD+número), mensagem, email, instagram, youtube, tiktok, site.
+             Ícones aparecem só para o que estiver preenchido (o WhatsApp sempre aparece).
+  paginas → os 4 cards e as capas: titulo, descricao, foto + foco (card),
+            fotoGrande + focoGrande (capa no computador), focoCelular (capa no celular).
 
-VÍDEOS → portfolio.videoDestaque e portfolio.videos[]
-         - YouTube (inclusive Shorts): cole o link em "url" e use "tipo": "youtube" (a capa é automática);
-         - Vimeo: link em "url", "tipo": "vimeo" e uma imagem em "capa";
-         - arquivo próprio: coloque em conteudo/videos/, "tipo": "mp4", "url": "conteudo/videos/arquivo.mp4"
-           e uma imagem em "capa" (MP4 H.264, até ~15 MB; para vídeos maiores prefira YouTube);
-         - "formato": "vertical" (9:16, Reels/Shorts) ou "horizontal" (16:9).
+SERVIÇOS (servicos)
+  Cada serviço tem id, nome, texto e videos. Os serviços aparecem em Formatos, nas propostas
+  e nas opções do formulário de proposta.
+  videos → lista de { "titulo", "url", "capa" }:
+    - Instagram (Reels ou posts de vídeo): cole o link do post em "url" e um "titulo" curto
+      (aparece na miniatura; o vídeo abre dentro do site);
+    - YouTube (inclusive Shorts): cole o link em "url" (a capa é automática);
+    - Vimeo: link em "url" + imagem em "capa";
+    - arquivo próprio: coloque em conteudo/videos/ e use "url": "conteudo/videos/arquivo.mp4"
+      (MP4 H.264, até ~15 MB; prefira YouTube para vídeos maiores).
+    Enquanto nenhum vídeo tiver link, aparecem molduras provisórias.
 
-WHATSAPP → whatsapp.numero com DDI + DDD + número (ex.: "5515999998888"; pode ter espaços e traços).
-           whatsapp.mensagem é o texto que já vem escrito quando o noivo abre a conversa.
+FORMATOS
+  formatos.intro → parágrafos do topo.
+  niveis → faixas numeradas com foto: titulo, texto, foto, foco e a lista de ids de servicos.
+  faq → perguntas frequentes (pergunta / resposta).
 
-REDES   → lista "redes": preencha "url". Redes sem link não aparecem. Pode adicionar outras.
+TIPOS DE EVENTO (eventos) — "Explore as Propostas" e "Solicitar Proposta"
+  id (usado no endereço, ex.: #proposta/casamentos), nome, foto, foco, servicos (ids), texto (parágrafos),
+  video (url/capa), propostas (botões com PDF: titulo + arquivo, ex.: "conteudo/propostas/casamento.pdf"),
+  faq (perguntas específicas daquele tipo de evento).
 
-TEXTOS  → abertura, portfolio, apresentacoes, contato. Textos com "inserir" aparecem com um
-          sublinhado pontilhado até serem trocados. Listas vazias (eventos, formatos, repertório) somem.
+NÚMEROS (numeros) → itens com valor, sufixo ("+" ou "%") e rótulo. Aparecem em Sobre e nas propostas.
 
-FAIXA   → "faixa": frases que passam em movimento entre o portfólio e o repertório. Lista vazia remove a faixa.
+DEPOIMENTOS (depoimentos.itens)
+  evento (ex.: "Casamento Ana & Pedro"), servicos (etiquetas), textos (um ou mais), autor, foto
+  (conteudo/fotos/...), eventos (ids dos tipos de evento onde ele aparece; vazio = todos).
 
-OUTRAS FOTOS → abertura.foto (foto principal), apresentacoes.foto (coluna do repertório) e contato.foto (retrato do contato; vazio = assets/images/gabriel-retrato).
+AGENDAR REUNIÃO (agenda)
+  intro, fuso, duracao, meio (ex.: "via Google Meet"), dias (quantos dias à frente mostrar),
+  horarios por dia da semana (seg, ter, qua, qui, sex, sab, dom), datasBloqueadas ("2026-12-25" etc.).
+  Ao escolher um horário e confirmar, os dados vão prontos para o WhatsApp do Gabriel.
+
+FORMULÁRIOS (formulario)
+  tiposEvento → opções do campo "Tipo de evento" no agendamento.
+  privacidade → link de uma política de privacidade (opcional).
+
+SOBRE (sobre)
+  intro (o primeiro parágrafo fica em itálico), video, secoes (titulo, textos e 3 fotos:
+  1ª grande, 2ª e 3ª menores).
+
+COR DE DESTAQUE → css/main.css, variável --accent.

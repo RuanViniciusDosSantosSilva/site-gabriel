@@ -1,210 +1,596 @@
 {
-  "_leia-me": "Todo o conteúdo do site. Edite e publique — não precisa recompilar. Campos vazios (\"\") não aparecem no site; fotos e vídeos vazios aparecem como molduras provisórias. Fotos em conteudo/fotos/, vídeos próprios em conteudo/videos/. Instruções completas no README.",
+  "_leia-me": "Todo o conteúdo do site. Edite e publique — não precisa recompilar. Campos vazios (\"\") não aparecem. Itens com \"_provisorio\": true aparecem com sublinhado pontilhado até serem trocados (apague a marca quando o texto for o definitivo). Guia completo em conteudo/LEIA-ME.txt.",
   "site": {
     "titulo": "Gabriel — Violinista para casamentos",
-    "descricao": "Violino ao vivo para casamentos. Solicite um orçamento pelo WhatsApp."
+    "descricao": "Violino ao vivo para casamentos. Conheça os formatos, solicite uma proposta ou agende uma reunião."
   },
   "abertura": {
     "nome": "Gabriel",
-    "funcao": "Violinista para casamentos",
-    "frase": "A trilha sonora do seu sim, tocada ao vivo.",
+    "logo": "",
+    "texto": "Violino ao vivo para casamentos e eventos exclusivos — a trilha sonora do seu grande dia.",
     "foto": "assets/images/gabriel-hero.jpg",
+    "fotoHorizontal": false,
     "fotoAlt": "Gabriel tocando violino no corredor de uma cerimônia de casamento ao ar livre"
   },
-  "whatsapp": {
-    "numero": "",
-    "mensagem": "Olá, Gabriel! Vi o seu site e gostaria de um orçamento para o meu casamento.",
-    "textoBotao": "Solicitar orçamento"
+  "contatos": {
+    "whatsapp": "5515996231988",
+    "mensagem": "Olá, Gabriel! Vi o seu site e gostaria de mais informações sobre o violino ao vivo para o meu casamento.",
+    "email": "",
+    "instagram": "https://www.instagram.com/oviolinistagabriel/",
+    "youtube": "",
+    "tiktok": "",
+    "site": ""
   },
-  "redes": [
+  "paginas": {
+    "formatos": {
+      "titulo": "Formatos",
+      "descricao": "Conheça os níveis de atuação e os formatos de cada um",
+      "foto": "conteudo/fotos/palco-900.jpg",
+      "foco": "50% 18%",
+      "fotoGrande": "conteudo/fotos/cerimonia-arco-flores.jpg",
+      "focoGrande": "50% 42%",
+      "focoCelular": "50% 35%"
+    },
+    "proposta": {
+      "titulo": "Solicitar Proposta",
+      "descricao": "Conheça os formatos para o seu tipo de evento e solicite a sua proposta",
+      "foto": "assets/images/gabriel-retrato-900.jpg",
+      "foco": "50% 22%",
+      "fotoGrande": "conteudo/fotos/cerimonia-arco-jardim.jpg",
+      "focoGrande": "50% 45%",
+      "focoCelular": "50% 55%"
+    },
+    "agenda": {
+      "titulo": "Agendar Reunião",
+      "descricao": "Marque uma conversa para conhecer melhor as propostas musicais do Gabriel",
+      "foto": "conteudo/fotos/close-violino-900.jpg",
+      "foco": "50% 30%",
+      "fotoGrande": "conteudo/fotos/igreja-cruz.jpg",
+      "focoGrande": "50% 68%",
+      "focoCelular": "50% 100%"
+    },
+    "sobre": {
+      "titulo": "Sobre",
+      "descricao": "Conheça a proposta musical do Gabriel, sua atuação e trajetória",
+      "foto": "conteudo/fotos/cerimonia-arco-jardim-900.jpg",
+      "foco": "50% 35%",
+      "fotoGrande": "conteudo/fotos/palco.jpg",
+      "focoGrande": "50% 22%",
+      "focoCelular": "50% 30%"
+    }
+  },
+  "formatos": {
+    "intro": [
+      "Texto de apresentação dos formatos: como as apresentações do Gabriel se organizam e se adaptam a cada momento do casamento — inserir.",
+      "Texto curto convidando a falar diretamente com o Gabriel para um formato personalizado — inserir."
+    ]
+  },
+  "servicos": [
     {
-      "rede": "Instagram",
-      "url": ""
+      "id": "cerimonia-igreja",
+      "nome": "Cerimônia na Igreja",
+      "texto": "Descrição do serviço: entrada dos padrinhos, da noiva, alianças e saída, com o violino conduzindo cada momento — inserir.",
+      "_provisorio": true,
+      "videos": [
+        {
+          "titulo": "Cada entrada, cada olhar",
+          "url": "https://www.instagram.com/reel/DgV0M_sBcId/",
+          "capa": ""
+        },
+        {
+          "titulo": "A música, a fé e o amor",
+          "url": "https://www.instagram.com/reel/DdPoKyVAcm1/",
+          "capa": ""
+        },
+        {
+          "titulo": "Na linda igreja",
+          "url": "https://www.instagram.com/reel/DV6iswhjtKm/",
+          "capa": ""
+        },
+        {
+          "titulo": "Itapeva",
+          "url": "https://www.instagram.com/reel/DP_t4QhDUIE/",
+          "capa": ""
+        },
+        {
+          "titulo": "Cerimônia em Buri",
+          "url": "https://www.instagram.com/reel/DQRraKeDltg/",
+          "capa": ""
+        },
+        {
+          "titulo": "Fer & Klysan",
+          "url": "https://www.instagram.com/reel/DXU95DxDoai/",
+          "capa": ""
+        }
+      ]
     },
     {
-      "rede": "YouTube",
-      "url": ""
+      "id": "cerimonia-ar-livre",
+      "nome": "Cerimônia ao Ar Livre",
+      "texto": "Descrição do serviço — inserir.",
+      "_provisorio": true,
+      "videos": [
+        {
+          "titulo": "Ordinary — Alex Warren",
+          "url": "https://www.instagram.com/reel/DgqcNbctGCL/",
+          "capa": ""
+        },
+        {
+          "titulo": "Natureza e emoção",
+          "url": "https://www.instagram.com/reel/Dg2oqyihWC7/",
+          "capa": ""
+        },
+        {
+          "titulo": "Cerimônia no campo",
+          "url": "https://www.instagram.com/reel/DKkvi8KOHl6/",
+          "capa": ""
+        },
+        {
+          "titulo": "Uma tarde para celebrar",
+          "url": "https://www.instagram.com/reel/DcGmm_wuPDm/",
+          "capa": ""
+        },
+        {
+          "titulo": "Domo Pedra Chata",
+          "url": "https://www.instagram.com/reel/DOwXWtmDoBk/",
+          "capa": ""
+        },
+        {
+          "titulo": "Bahia",
+          "url": "https://www.instagram.com/reel/DTEKpJ9Dj0s/",
+          "capa": ""
+        }
+      ]
     },
     {
-      "rede": "Spotify",
-      "url": ""
+      "id": "recepcao",
+      "nome": "Recepção dos Convidados",
+      "texto": "Descrição do serviço — inserir.",
+      "_provisorio": true,
+      "videos": [
+        {
+          "titulo": "Recepção do casamento",
+          "url": "https://www.instagram.com/reel/DE6Az9HMfnk/",
+          "capa": ""
+        },
+        {
+          "titulo": "Música ao vivo para ocasiões especiais",
+          "url": "https://www.instagram.com/reel/DffM7V3BRAt/",
+          "capa": ""
+        },
+        {
+          "titulo": "Um dia para sempre",
+          "url": "https://www.instagram.com/reel/DdzlnhUhcwp/",
+          "capa": ""
+        },
+        {
+          "titulo": "Momentos eternizados",
+          "url": "https://www.instagram.com/reel/DfNFp3Ahlj9/",
+          "capa": ""
+        }
+      ]
     },
     {
-      "rede": "TikTok",
-      "url": ""
+      "id": "eventos",
+      "nome": "Jantares e Eventos",
+      "texto": "Descrição do serviço — inserir.",
+      "_provisorio": true,
+      "videos": [
+        {
+          "titulo": "Dia dos Namorados",
+          "url": "https://www.instagram.com/reel/DLDDpc0MJjR/",
+          "capa": ""
+        },
+        {
+          "titulo": "Experience Ludovico Einaudi",
+          "url": "https://www.instagram.com/reel/DVZXeSFlXkp/",
+          "capa": ""
+        },
+        {
+          "titulo": "O último do ano",
+          "url": "https://www.instagram.com/reel/DSOP4YTjZ9I/",
+          "capa": ""
+        }
+      ]
+    },
+    {
+      "id": "pop",
+      "nome": "Pop e Internacionais",
+      "texto": "Descrição — inserir.",
+      "_provisorio": true,
+      "videos": [
+        {
+          "titulo": "Love Story — Indila",
+          "url": "https://www.instagram.com/reel/DZJEuVUtApQ/",
+          "capa": ""
+        },
+        {
+          "titulo": "A Thousand Years",
+          "url": "https://www.instagram.com/reel/C-V7m70R2Aa/",
+          "capa": ""
+        },
+        {
+          "titulo": "Die With a Smile",
+          "url": "https://www.instagram.com/reel/DBPVoWVxDCz/",
+          "capa": ""
+        },
+        {
+          "titulo": "Lose Control",
+          "url": "https://www.instagram.com/reel/DFgmStjMWjO/",
+          "capa": ""
+        },
+        {
+          "titulo": "A Sky Full of Stars",
+          "url": "https://www.instagram.com/reel/C-oLNWrsBAZ/",
+          "capa": ""
+        },
+        {
+          "titulo": "Cold Heart",
+          "url": "https://www.instagram.com/reel/DMdvD7Tyn-9/",
+          "capa": ""
+        },
+        {
+          "titulo": "Now We Are Free",
+          "url": "https://www.instagram.com/reel/DMV7P9RyHnc/",
+          "capa": ""
+        },
+        {
+          "titulo": "Get Lucky",
+          "url": "https://www.instagram.com/reel/C-YgqeRxTl8/",
+          "capa": ""
+        }
+      ]
+    },
+    {
+      "id": "louvores",
+      "nome": "Louvores e Nacionais",
+      "texto": "Descrição — inserir.",
+      "_provisorio": true,
+      "videos": [
+        {
+          "titulo": "Tantos Mares — Pedro Valença",
+          "url": "https://www.instagram.com/reel/DeP8wvVBGxe/",
+          "capa": ""
+        },
+        {
+          "titulo": "Adoro Amar Você",
+          "url": "https://www.instagram.com/reel/DUrUUnujLtO/",
+          "capa": ""
+        },
+        {
+          "titulo": "Ousado Amor",
+          "url": "https://www.instagram.com/reel/DH_Y38eMGJe/",
+          "capa": ""
+        },
+        {
+          "titulo": "Ninguém é Mais Feliz Que Nós",
+          "url": "https://www.instagram.com/reel/DGI3eA0OxK8/",
+          "capa": ""
+        },
+        {
+          "titulo": "Tu És + Águas Purificadoras",
+          "url": "https://www.instagram.com/reel/DAEj2G2R5cT/",
+          "capa": ""
+        }
+      ]
     }
   ],
-  "portfolio": {
-    "titulo": "Em cena",
-    "intro": "Texto curto de apresentação do portfólio — inserir.",
-    "videoDestaque": {
-      "id": "video-destaque",
-      "titulo": "Título do vídeo em destaque",
-      "tipo": "youtube",
-      "url": "",
-      "capa": "",
-      "formato": "horizontal"
+  "niveis": [
+    {
+      "titulo": "Cerimônia",
+      "texto": "Descrição deste nível: os momentos da cerimônia que o violino acompanha — inserir.",
+      "foto": "conteudo/fotos/cerimonia-igreja-janela.jpg",
+      "foco": "50% 62%",
+      "servicos": [
+        "cerimonia-igreja",
+        "cerimonia-ar-livre"
+      ],
+      "_provisorio": true
     },
-    "fotos": [
-      {
-        "id": "foto-01",
-        "src": "conteudo/fotos/cerimonia-arco-flores.jpg",
-        "miniatura": "conteudo/fotos/cerimonia-arco-flores-900.jpg",
-        "foco": "50% 40%",
-        "alt": "Gabriel tocando violino diante de um arco de flores brancas e rosas, em cerimônia ao ar livre",
-        "legenda": ""
-      },
-      {
-        "id": "foto-02",
-        "src": "conteudo/fotos/cerimonia-igreja-janela.jpg",
-        "miniatura": "conteudo/fotos/cerimonia-igreja-janela-900.jpg",
-        "foco": "50% 64%",
-        "alt": "Gabriel, de costas, tocando violino na igreja durante a cerimônia, com os noivos ao fundo",
-        "legenda": ""
-      },
-      {
-        "id": "foto-03",
-        "src": "conteudo/fotos/igreja-cruz.jpg",
-        "miniatura": "conteudo/fotos/igreja-cruz-900.jpg",
-        "foco": "52% 62%",
-        "alt": "Gabriel tocando violino de perfil diante do altar de uma igreja",
-        "legenda": ""
-      },
-      {
-        "id": "foto-04",
-        "src": "conteudo/fotos/igreja-perfil.jpg",
-        "miniatura": "conteudo/fotos/igreja-perfil-900.jpg",
-        "foco": "70% 62%",
-        "alt": "Gabriel tocando violino de perfil em uma igreja, de terno preto",
-        "legenda": ""
-      },
-      {
-        "id": "foto-05",
-        "src": "conteudo/fotos/palco.jpg",
-        "miniatura": "conteudo/fotos/palco-900.jpg",
-        "foco": "50% 42%",
-        "alt": "Gabriel sorrindo enquanto toca violino em um palco iluminado",
-        "legenda": ""
-      },
-      {
-        "id": "foto-06",
-        "src": "conteudo/fotos/cerimonia-arco-jardim.jpg",
-        "miniatura": "conteudo/fotos/cerimonia-arco-jardim-900.jpg",
-        "foco": "52% 50%",
-        "alt": "Gabriel tocando violino em um altar de flores montado no jardim",
-        "legenda": ""
-      },
-      {
-        "id": "foto-07",
-        "src": "conteudo/fotos/igreja-terno-preto.jpg",
-        "miniatura": "conteudo/fotos/igreja-terno-preto-900.jpg",
-        "foco": "55% 58%",
-        "alt": "Gabriel tocando violino de olhos fechados em uma igreja",
-        "legenda": ""
-      }
-    ],
-    "videosTitulo": "Ouça e veja",
-    "videos": [
-      {
-        "id": "video-01",
-        "titulo": "Título do vídeo 1",
-        "tipo": "youtube",
+    {
+      "titulo": "Recepção",
+      "texto": "Descrição deste nível: a música ao vivo na chegada dos convidados, jantares e eventos — inserir.",
+      "foto": "conteudo/fotos/cerimonia-arco-jardim.jpg",
+      "foco": "60% 40%",
+      "servicos": [
+        "recepcao",
+        "eventos"
+      ],
+      "_provisorio": true
+    },
+    {
+      "titulo": "Repertório",
+      "texto": "Descrição do repertório: dos clássicos aos sucessos atuais, com músicas escolhidas pelos noivos — inserir.",
+      "foto": "conteudo/fotos/palco.jpg",
+      "foco": "50% 30%",
+      "servicos": [
+        "pop",
+        "louvores"
+      ],
+      "_provisorio": true
+    }
+  ],
+  "faq": [
+    {
+      "pergunta": "Com quanto tempo de antecedência devo contratar?",
+      "resposta": "Resposta — inserir.",
+      "_provisorio": true
+    },
+    {
+      "pergunta": "Você atende outras cidades?",
+      "resposta": "Sim. O Gabriel é de Itapeva – SP e atende também outras cidades e localidades."
+    },
+    {
+      "pergunta": "Qual é a duração das apresentações?",
+      "resposta": "Resposta — inserir.",
+      "_provisorio": true
+    },
+    {
+      "pergunta": "Como funciona a contratação?",
+      "resposta": "Resposta — inserir.",
+      "_provisorio": true
+    },
+    {
+      "pergunta": "É possível escolher as músicas?",
+      "resposta": "Resposta — inserir.",
+      "_provisorio": true
+    },
+    {
+      "pergunta": "O som está incluso?",
+      "resposta": "Resposta — inserir.",
+      "_provisorio": true
+    }
+  ],
+  "eventos": [
+    {
+      "id": "casamentos",
+      "nome": "Casamentos",
+      "foto": "conteudo/fotos/cerimonia-arco-flores.jpg",
+      "foco": "50% 40%",
+      "servicos": [
+        "cerimonia-igreja",
+        "cerimonia-ar-livre",
+        "recepcao",
+        "eventos",
+        "pop",
+        "louvores"
+      ],
+      "texto": [
+        "Texto de apresentação da proposta para casamentos — inserir.",
+        "Assista ao vídeo para conhecer a proposta para casamentos e explore os serviços listados abaixo para entender como cada formato funciona na prática."
+      ],
+      "video": {
         "url": "",
-        "capa": "",
-        "formato": "vertical"
+        "capa": ""
+      },
+      "propostas": [
+        {
+          "titulo": "Proposta para cerimônia",
+          "arquivo": ""
+        },
+        {
+          "titulo": "Proposta para festa",
+          "arquivo": ""
+        }
+      ],
+      "faq": [
+        {
+          "pergunta": "Pergunta específica sobre casamentos",
+          "resposta": "Resposta — inserir.",
+          "_provisorio": true
+        }
+      ]
+    },
+    {
+      "id": "eventos-sociais",
+      "nome": "Eventos Sociais e Corporativos",
+      "foto": "conteudo/fotos/palco.jpg",
+      "foco": "50% 30%",
+      "servicos": [
+        "recepcao",
+        "eventos",
+        "pop"
+      ],
+      "texto": [
+        "Texto de apresentação da proposta para eventos sociais e corporativos — inserir."
+      ],
+      "video": {
+        "url": "",
+        "capa": ""
+      },
+      "propostas": [],
+      "faq": [
+        {
+          "pergunta": "Pergunta específica sobre eventos",
+          "resposta": "Resposta — inserir.",
+          "_provisorio": true
+        }
+      ]
+    }
+  ],
+  "numeros": {
+    "titulo": "Números",
+    "texto": "Uma trajetória construída com música, dedicação e presença em cada casamento.",
+    "itens": [
+      {
+        "valor": 0,
+        "sufixo": "+",
+        "rotulo": "Eventos realizados",
+        "_provisorio": true
       },
       {
-        "id": "video-02",
-        "titulo": "Título do vídeo 2",
-        "tipo": "youtube",
-        "url": "",
-        "capa": "",
-        "formato": "vertical"
+        "valor": 17,
+        "sufixo": "+",
+        "rotulo": "Anos de experiência"
       },
       {
-        "id": "video-03",
-        "titulo": "Título do vídeo 3",
-        "tipo": "youtube",
-        "url": "",
-        "capa": "",
-        "formato": "vertical"
+        "valor": 0,
+        "sufixo": "+",
+        "rotulo": "Músicas no repertório",
+        "_provisorio": true
+      },
+      {
+        "valor": 100,
+        "sufixo": "%",
+        "rotulo": "Dedicação em cada evento"
       }
     ]
   },
-  "faixa": [
-    "Violino ao vivo",
-    "Casamentos",
-    "A trilha sonora do seu sim"
-  ],
-  "apresentacoes": {
-    "titulo": "Apresentações e repertório",
-    "intro": "Texto curto sobre as apresentações — inserir.",
-    "eventosTitulo": "Cerimônias e eventos",
-    "eventos": [
-      "Tipo de cerimônia ou evento",
-      "Tipo de cerimônia ou evento",
-      "Tipo de cerimônia ou evento",
-      "Tipo de cerimônia ou evento"
-    ],
-    "formatosTitulo": "Possibilidades de apresentação",
-    "formatos": [
+  "depoimentos": {
+    "titulo": "Depoimentos",
+    "texto": "Veja o que dizem os casais que viveram essa experiência.",
+    "itens": [
       {
-        "titulo": "Formato de apresentação 1",
-        "texto": "Descrição — inserir."
+        "evento": "Casamento Nome & Nome",
+        "servicos": [
+          "Serviço"
+        ],
+        "textos": [
+          "Depoimento do casal — inserir."
+        ],
+        "autor": "Nome do cliente",
+        "foto": "",
+        "eventos": [
+          "casamentos"
+        ],
+        "_provisorio": true
       },
       {
-        "titulo": "Formato de apresentação 2",
-        "texto": "Descrição — inserir."
+        "evento": "Casamento Nome & Nome",
+        "servicos": [
+          "Serviço"
+        ],
+        "textos": [
+          "Depoimento do casal — inserir."
+        ],
+        "autor": "Nome do cliente",
+        "foto": "",
+        "eventos": [
+          "casamentos"
+        ],
+        "_provisorio": true
       },
       {
-        "titulo": "Formato de apresentação 3",
-        "texto": "Descrição — inserir."
+        "evento": "Casamento Nome & Nome",
+        "servicos": [
+          "Serviço"
+        ],
+        "textos": [
+          "Depoimento do casal — inserir."
+        ],
+        "autor": "Nome do cliente",
+        "foto": "",
+        "eventos": [
+          "casamentos"
+        ],
+        "_provisorio": true
       }
-    ],
-    "repertorioTitulo": "Repertório",
-    "repertorio": [
-      {
-        "categoria": "Categoria do repertório",
-        "musicas": [
-          "Música — artista",
-          "Música — artista",
-          "Música — artista",
-          "Música — artista"
-        ]
-      },
-      {
-        "categoria": "Categoria do repertório",
-        "musicas": [
-          "Música — artista",
-          "Música — artista",
-          "Música — artista",
-          "Música — artista"
-        ]
-      },
-      {
-        "categoria": "Categoria do repertório",
-        "musicas": [
-          "Música — artista",
-          "Música — artista",
-          "Música — artista",
-          "Música — artista"
-        ]
-      }
-    ],
-    "personalizacao": {
-      "titulo": "Personalização das músicas",
-      "texto": "Como funciona a escolha e a personalização das músicas pelos noivos — inserir.",
-      "textoBotao": "Sugerir uma música",
-      "mensagem": "Olá, Gabriel! Gostaria de conversar sobre as músicas do meu casamento."
-    },
-    "foto": "conteudo/fotos/close-violino-900.jpg",
-    "fotoGrande": "conteudo/fotos/close-violino.jpg",
-    "fotoAlt": "Gabriel tocando violino em close"
+    ]
   },
-  "contato": {
-    "titulo": "Vamos conversar sobre o seu casamento",
-    "texto": "Texto curto de contato — inserir.",
-    "rodape": "Gabriel · Violinista para casamentos",
-    "foto": ""
-  }
+  "agenda": {
+    "intro": "Escolha uma data e horário para conhecer o trabalho e as propostas musicais do Gabriel e conversar sobre o seu casamento.",
+    "fuso": "Horários no fuso de São Paulo (GMT−3)",
+    "duracao": "Reunião de 45 minutos",
+    "meio": "por videochamada",
+    "dias": 21,
+    "horarios": {
+      "seg": [
+        "14:00",
+        "15:00",
+        "16:00",
+        "17:00"
+      ],
+      "ter": [
+        "14:00",
+        "15:00",
+        "16:00",
+        "17:00"
+      ],
+      "qua": [
+        "14:00",
+        "15:00",
+        "16:00",
+        "17:00"
+      ],
+      "qui": [
+        "14:00",
+        "15:00",
+        "16:00",
+        "17:00"
+      ],
+      "sex": [
+        "14:00",
+        "15:00",
+        "16:00",
+        "17:00"
+      ],
+      "sab": [],
+      "dom": []
+    },
+    "_provisorio": true,
+    "datasBloqueadas": []
+  },
+  "formulario": {
+    "tiposEvento": [
+      "Casamento",
+      "Evento social",
+      "Evento corporativo",
+      "Outro"
+    ],
+    "privacidade": ""
+  },
+  "sobre": {
+    "intro": [
+      "Frase de abertura sobre o Gabriel e o seu violino — inserir.",
+      "Texto de apresentação: quem é o Gabriel, sua proposta e o que torna cada apresentação única — inserir.",
+      "Prefere ler? Veja um resumo a seguir."
+    ],
+    "video": {
+      "url": "https://www.instagram.com/reel/DOcKu_rjRbG/",
+      "capa": "",
+      "titulo": "Conheça o Gabriel, o violinista"
+    },
+    "secoes": [
+      {
+        "titulo": "A Proposta Musical",
+        "textos": [
+          "Texto sobre a proposta musical do Gabriel — inserir.",
+          "Texto sobre o repertório — inserir."
+        ],
+        "fotos": [
+          "conteudo/fotos/igreja-terno-preto.jpg",
+          "conteudo/fotos/close-violino-900.jpg",
+          "conteudo/fotos/igreja-perfil-900.jpg"
+        ],
+        "_provisorio": true
+      },
+      {
+        "titulo": "Formatos e Atuação",
+        "textos": [
+          "Texto sobre como as apresentações se organizam — inserir.",
+          "Texto sobre o repertório em cada momento — inserir."
+        ],
+        "fotos": [
+          "conteudo/fotos/palco.jpg",
+          "conteudo/fotos/cerimonia-arco-jardim-900.jpg",
+          "conteudo/fotos/igreja-cruz-900.jpg"
+        ],
+        "_provisorio": true
+      },
+      {
+        "titulo": "Trajetória",
+        "textos": [
+          "Como o Gabriel começou e sua formação — inserir.",
+          "Experiência, cuidados e contato direto — inserir."
+        ],
+        "fotos": [
+          "conteudo/fotos/cerimonia-arco-flores.jpg",
+          "conteudo/fotos/cerimonia-igreja-janela-900.jpg",
+          "assets/images/gabriel-retrato-900.jpg"
+        ],
+        "_provisorio": true
+      }
+    ]
+  },
+  "rodape": "Todos os direitos reservados."
 }
